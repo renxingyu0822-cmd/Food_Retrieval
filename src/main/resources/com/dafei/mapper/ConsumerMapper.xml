@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="dafei.mapper.ConsumerMapper">
+    <select id="selectByPassword" resultType="dafei.pojo.Consumer">
+       select consumerId as consumerId,consumerName as consumerName,
+       gender as gender, age as age, consumerGrade as consumerGrade, password as password ,money as money from Consumer
+       where consumerName = #{consumerName} and password = #{password};
+    </select>
+
+    <select id="selectByUsername" resultType="dafei.pojo.Consumer">
+       select * from Consumer where consumerName = #{consumerName};
+    </select>
+
+    <insert id="add">
+        insert into Consumer(consumerName, gender, age, consumerGrade, password,money)
+        values (#{consumerName},#{gender},#{age},#{consumerGrade},#{password},#{money})
+    </insert>
+
+    <select id="selectAll" resultType="dafei.pojo.Consumer">
+        select consumerId as consumerId,consumerName as consumerName,
+       gender as gender, age as age, consumerGrade as consumerGrade, password as password ,money as money from Consumer;
+    </select>
+
+    <select id="selectById" resultType="dafei.pojo.Consumer">
+        select consumerId as consumerId,consumerName as consumerName,
+       gender as gender, age as age, consumerGrade as consumerGrade, password as password ,money as money,
+       avatar as avatar from Consumer
+       where consumerId = #{consumerId};
+    </select>
+
+    <update id="updateAvatar">
+        update Consumer set avatar = #{avatar} where consumerId = #{consumerId};
+    </update>
+
+    <update id="consumerupdate">
+        update Consumer
+        set consumerName = #{consumerName},
+        gender = #{gender},
+        age = #{age},
+        consumerGrade = #{consumerGrade},
+        password = #{password},
+        money = #{money}
+        where consumerId = #{consumerId};
+    </update>
+
+    <delete id="deleteById">
+        delete from Consumer where consumerId = #{consumerId};
+    </delete>
+
+
+    <update id="payById">
+        update Consumer
+        set
+        money = #{money}
+        where consumerId = #{consumerId};
+    </update>
+
+
+
+</mapper>

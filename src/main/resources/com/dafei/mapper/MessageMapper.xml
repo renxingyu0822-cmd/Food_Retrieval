@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="dafei.mapper.MessageMapper">
+
+    <insert id="insert">
+        INSERT INTO messages (senderId, receiverId, content, imageData, imageRef)
+        VALUES (#{senderId}, #{receiverId}, #{content}, #{imageData}, #{imageRef})
+    </insert>
+
+    <select id="getHistory" resultType="dafei.pojo.Message">
+        SELECT m.messageId, m.senderId, m.receiverId, m.content,
+               m.imageData, m.imageRef,
+               DATE_FORMAT(m.sentAt, '%H:%i') AS sentAt,
+               c.consumerName AS senderName
+        FROM messages m
+        JOIN consumer c ON c.consumerId = m.senderId
+        WHERE (m.senderId = #{userId} AND m.receiverId = #{friendId})
+           OR (m.senderId = #{friendId} AND m.receiverId = #{userId})
+        ORDER BY m.sentAt ASC
+        LIMIT 100
+    </select>
+
+    <select id="getNewMessages" resultType="dafei.pojo.Message">
+        SELECT m.messageId, m.senderId, m.receiverId, m.content,
+               m.imageData, m.imageRef,
+               DATE_FORMAT(m.sentAt, '%H:%i') AS sentAt,
+               c.consumerName AS senderName
+        FROM messages m
+        JOIN consumer c ON c.consumerId = m.senderId
+        WHERE ((m.senderId = #{userId} AND m.receiverId = #{friendId})
+           OR (m.senderId = #{friendId} AND m.receiverId = #{userId}))
+          AND m.messageId > #{afterId}
+        ORDER BY m.sentAt ASC
+    </select>
+
+
+    <select id="getInboxSince" resultType="dafei.pojo.Message">
+        SELECT m.messageId, m.senderId, m.receiverId, m.content,
+               m.imageData, m.imageRef,
+               DATE_FORMAT(m.sentAt, '%H:%i') AS sentAt,
+               c.consumerName AS senderName
+        FROM messages m
+        JOIN consumer c ON c.consumerId = m.senderId
+        WHERE m.receiverId = #{receiverId} AND m.messageId > #{afterId}
+        ORDER BY m.sentAt ASC
+    </select>
+
+</mapper>

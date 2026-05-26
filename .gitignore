@@ -1,0 +1,36 @@
+# Maven build output
+target/
+
+# Database credentials — copy mybatis-config.template → mybatis-config and fill in your values
+src/main/resources/mybatis-config
+
+# IntelliJ IDEA project files (may contain DB connection info)
+.idea/
+
+# Embedded Tomcat runtime state
+src/main/webapp/WEB-INF/tomcat/
+
+# User-uploaded avatars (runtime data)
+src/main/webapp/avatars/
+
+# Python — generated vector index (33 MB, rebuild with build_index.py)
+python/embeddings.json
+
+# Python bytecode
+python/__pycache__/
+*.pyc
+
+# Environment / secrets
+.env
+*.env
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Claude Code
+.claude/
+
+# macOS
+.DS_Store

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE configuration
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http:mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+    <environments default="development">
+        <environment id="development">
+            <transactionManager type="JDBC"/>
+            <dataSource type="POOLED">
+                <property name="driver" value="com.mysql.jdbc.Driver"/>
+                <property name="url" value="jdbc:mysql:///YOUR_DATABASE?serverTimezone=Asia/Shanghai"/>
+                <property name="username" value="YOUR_USERNAME"/>
+                <property name="password" value="YOUR_PASSWORD"/>
+            </dataSource>
+        </environment>
+    </environments>
+    <mappers>
+        <mapper resource="com/dafei/mapper/foodImageInformationMapper.xml"/>
+        <mapper resource="com/dafei/mapper/ManagerMapper.xml"/>
+        <mapper resource="com/dafei/mapper/ConsumerMapper.xml"/>
+        <mapper resource="com/dafei/mapper/consumerCollectionsMapper.xml"/>
+        <mapper resource="com/dafei/mapper/friendListMapper.xml"/>
+        <mapper resource="com/dafei/mapper/MessageMapper.xml"/>
+    </mappers>
+</configuration>

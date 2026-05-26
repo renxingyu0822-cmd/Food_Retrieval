@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="dafei.mapper.friendListMapper">
+
+
+    <select id="selectByConsumerId" resultType="dafei.pojo.friendList">
+
+        select relationshipId,friendId1,friendId2,consumerName,avatar from friendRelationship
+            right outer join Consumer on friendRelationship.friendId1 = Consumer.consumerId
+            where friendId2 = #{consumerId};
+
+    </select>
+
+
+    <insert id="addShareImage">
+
+        insert into sharedPicture(relationshipId, imageId)
+        values (#{relationshipId},#{imageId});
+
+    </insert>
+
+
+    <select id="getRelationshipIdByFriendsId" resultType="int">
+
+            select relationshipId from friendRelationship where friendId1 = #{friendId1} and friendId2 = #{friendId2};
+
+    </select>
+
+    <delete id="deleteByRelationship">
+        delete from friendRelationship where relationshipId = #{relationshipId};
+    </delete>
+
+
+    <delete id="deleteRelationshipInSharedpicture">
+        delete from sharedPicture where relationshipId = #{relationshipId};
+    </delete>
+
+    <insert id="addFriends">
+
+        insert into friendRelationship(friendId1, friendid2)
+        values (#{friendId1},#{friendId2});
+
+    </insert>
+
+
+
+</mapper>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="dafei.mapper.consumerCollectionsMapper">
+
+
+    <select id="selectByConsumerId" resultType="dafei.pojo.foodImageInformation">
+
+    select c.imageId as imageId,fTag as fTag,sTag as sTag,milvusIndex as milvusIndex,imageData as imageData
+    from consumerCollections c right outer join foodImage f on c.imageId = f.imageId
+    where c.consumerId=#{consumerId};
+
+    </select>
+
+    <insert id="add">
+
+        insert into consumerCollections(consumerId, imageId)
+        values (#{consumerId},#{imageId});
+
+    </insert>
+
+    <select id="repeatOrNot" resultType="dafei.pojo.ConsumerCollections">
+
+    select consumerId as consumerId, imageId as imageId
+    from consumerCollections
+    where consumerId=#{consumerId} and imageId=#{imageId};
+
+    </select>
+
+    <delete id="deleteById">
+        delete from consumerCollections where consumerId = #{consumerId} and imageId=#{imageId};
+    </delete>
+
+
+</mapper>

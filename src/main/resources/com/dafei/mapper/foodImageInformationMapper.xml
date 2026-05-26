@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="dafei.mapper.foodImageInformationMapper">
+
+
+    <select id="getByFTag" resultType="dafei.pojo.foodImageInformation">
+
+    select imageId as imageId,fTag as fTag,sTag as sTag,milvusIndex as milvusIndex,imageData as imageData from foodImage
+    where fTag = #{fTag};
+
+    </select>
+
+    <select id="getBySTag" resultType="dafei.pojo.foodImageInformation">
+
+    select imageId as imageId,fTag as fTag,sTag as sTag,milvusIndex as milvusIndex,imageData as imageData from foodImage
+    where fTag = #{fTag} and sTag = #{sTag};
+
+    </select>
+
+    <select id="getByfriendsId" resultType="dafei.pojo.foodImageInformation">
+
+    select fI.imageId as imageId,fTag as fTag,sTag as sTag,milvusIndex as milvusIndex,imageData as imageData
+    from friendRelationship
+    right outer join sharedPicture sP on friendRelationship.relationshipId = sP.relationshipId
+    right outer join foodImage fI on sP.imageId = fI.imageId
+    where friendId1 = #{friendId1} and friendId2 = #{friendId2};
+
+    </select>
+
+    <select id="getAllImage" resultType="dafei.pojo.foodImageInformation">
+
+    select imageId as imageId,fTag as fTag,sTag as sTag,milvusIndex as milvusIndex,imageData as imageData from foodImage;
+
+    </select>
+
+    <select id="selectById" resultType="dafei.pojo.foodImageInformation">
+        select imageId, fTag, sTag, milvusIndex, imageData from foodImage where imageId = #{imageId};
+    </select>
+
+    <delete id="deleteByImageId">
+        delete from foodImage where imageId = #{imageId};
+    </delete>
+
+    <select id="getCountMessage" resultType="dafei.pojo.ImageCount">
+
+    select count(*) as num,a.tagName as tagName from
+    (select * from foodImage left outer join tagName on foodImage.fTag=tagName.tag) a where tagType = 0
+group by tagName ;
+
+    </select>
+
+</mapper>
