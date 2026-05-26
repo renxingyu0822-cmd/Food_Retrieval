@@ -1,6 +1,6 @@
 # Food Image Retrieval System
 
-**Bachelor Graduation Project**
+
 Beijing University of Chemical Technology · School of Computer Science
 Author: Ren Xingyu
 
